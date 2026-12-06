@@ -15,13 +15,17 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="main.js" defer></script>
+  <!-- Чтобы показывать 3D-модели из Blockbench (экспорт в .glb), раскомментируйте:
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+  -->
 </head>
 <body>
 
 <div class="page">
-  <header class="fade-up">
+  <header class="reveal">
     <div class="logo-area">
       <a class="logo" href="index.html">Myf1.dev</a>
       <div class="tag">Портфолио</div>
@@ -29,54 +33,75 @@
     <nav>
       <a href="index.html">Главная</a>
       <a href="projects.html" class="active" aria-current="page">Проекты</a>
+      <a href="index.html#contacts">Контакты</a>
     </nav>
   </header>
 
   <main class="projects-section">
-    <h1 class="section-label fade-up">Избранные проекты</h1>
+    <h1 class="section-label reveal">Избранные проекты</h1>
 
+    <!--
+      Превью проекта: положите в .project-media картинку, видео или 3D-модель —
+      иконка-заглушка спрячется сама. Примеры:
+        <img src="img/resource-pack.webp" alt="Модели брони из ресурспака">
+        <video src="img/bot.mp4" autoplay muted loop playsinline></video>
+        <model-viewer src="models/sword.glb" auto-rotate camera-controls disable-zoom></model-viewer>
+    -->
     <div class="projects-grid">
 
-      <article class="project-card fade-up delay-1">
-        <span class="project-icon" aria-hidden="true">🧱</span>
-        <div class="project-tag">Minecraft / Assets</div>
-        <h2 class="project-title">Advanced 3D<br>Resource Pack</h2>
-        <p class="project-desc">Полная переработка визуальной составляющей игры. Кастомные модели инструментов и брони, сделанные в Blockbench.</p>
-        <div class="project-footer">
-          <!-- TODO: добавить ссылку на ресурспак (Modrinth / CurseForge / Boosty) -->
-          <span class="project-link is-disabled">Скоро</span>
-          <div class="tech-stack"><span>JSON</span> <span>OBJ</span></div>
+      <a class="project-card glow reveal" style="--d: .05s" href="projects/resource-pack.html">
+        <div class="project-media">
+          <span class="media-placeholder" aria-hidden="true">🧱</span>
         </div>
-      </article>
+        <div class="project-body">
+          <div class="project-tag">Minecraft / 3D-модели</div>
+          <h2 class="project-title">Advanced 3D<br>Resource Pack</h2>
+          <p class="project-desc">Полная переработка визуальной составляющей игры. Кастомные модели инструментов и брони, сделанные в Blockbench.</p>
+          <div class="project-footer">
+            <span class="project-link">Подробнее →</span>
+            <div class="tech-stack"><span>Blockbench</span> <span>JSON</span></div>
+          </div>
+        </div>
+      </a>
 
-      <article class="project-card fade-up delay-2">
-        <span class="project-icon" aria-hidden="true">🌐</span>
-        <div class="project-tag">Web / Frontend</div>
-        <h2 class="project-title">Minimalist<br>Portfolio v2</h2>
-        <p class="project-desc">Этот сайт. Основной упор — на типографику, скорость загрузки и тёмную эстетику с зелёным акцентом.</p>
-        <div class="project-footer">
-          <a href="https://github.com/xxxmyf1/portfolio" target="_blank" rel="noopener noreferrer" class="project-link">Исходный код ↗</a>
-          <div class="tech-stack"><span>HTML</span> <span>CSS</span></div>
+      <a class="project-card glow reveal" style="--d: .15s" href="projects/portfolio.html">
+        <div class="project-media">
+          <span class="media-badge is-live">Вы здесь</span>
+          <span class="media-placeholder" aria-hidden="true">🌐</span>
         </div>
-      </article>
+        <div class="project-body">
+          <div class="project-tag">Веб / Фронтенд</div>
+          <h2 class="project-title">Портфолио<br>Myf1.dev</h2>
+          <p class="project-desc">Этот сайт: тёмная эстетика, 3D-скин, который можно покрутить, и хотбар навыков в духе Minecraft. Без фреймворков.</p>
+          <div class="project-footer">
+            <span class="project-link">Подробнее →</span>
+            <div class="tech-stack"><span>HTML</span> <span>CSS</span> <span>JS</span></div>
+          </div>
+        </div>
+      </a>
 
-      <article class="project-card fade-up delay-3">
-        <span class="project-icon" aria-hidden="true">🤖</span>
-        <div class="project-tag">Automation / JS</div>
-        <h2 class="project-title">Discord Multi<br>Tool Bot</h2>
-        <p class="project-desc">Система для управления сервером: автомодерация, интеграция с игровыми серверами и кастомные команды.</p>
-        <div class="project-footer">
-          <span class="project-link is-disabled">В разработке…</span>
-          <div class="tech-stack"><span>Node.js</span></div>
+      <a class="project-card glow reveal" style="--d: .25s" href="projects/discord-bot.html">
+        <div class="project-media">
+          <span class="media-badge">В разработке</span>
+          <span class="media-placeholder" aria-hidden="true">🤖</span>
         </div>
-      </article>
+        <div class="project-body">
+          <div class="project-tag">Автоматизация / JS</div>
+          <h2 class="project-title">Discord Multi<br>Tool Bot</h2>
+          <p class="project-desc">Система для управления сервером: автомодерация, интеграция с игровыми серверами и свои команды.</p>
+          <div class="project-footer">
+            <span class="project-link">Подробнее →</span>
+            <div class="tech-stack"><span>Node.js</span></div>
+          </div>
+        </div>
+      </a>
 
     </div>
   </main>
 
-  <footer class="fade-up delay-4">
+  <footer>
     <span>© 2026 MYF1.DEV</span>
-    <span>DESIGNED BY XXXMYF1</span>
+    <span>ДИЗАЙН И КОД — XXXMYF1</span>
   </footer>
 </div>
 

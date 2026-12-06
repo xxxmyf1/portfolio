@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио Myf1.dev — Myf1</title>
+  <meta name="description" content="Как сделан сайт-портфолио Myf1.dev: 3D-скин на three.js, хотбар навыков, bento-сетка и никаких фреймворков." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Портфолио Myf1.dev — Myf1" />
+  <meta property="og:description" content="3D-скин, хотбар навыков и bento-сетка на чистых HTML, CSS и JS." />
+  <meta property="og:url" content="https://xxxmyf1.github.io/portfolio/projects/portfolio.html" />
+  <meta property="og:image" content="https://minotar.net/armor/body/xxxmyf1/300.png" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../main.js" defer></script>
+</head>
+<body>
+
+<div class="page">
+  <header class="reveal">
+    <div class="logo-area">
+      <a class="logo" href="../index.html">Myf1.dev</a>
+      <div class="tag">Портфолио</div>
+    </div>
+    <nav>
+      <a href="../index.html">Главная</a>
+      <a href="../projects.html" class="active">Проекты</a>
+      <a href="../index.html#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main class="case">
+    <a class="back-link reveal" href="../projects.html">← Все проекты</a>
+
+    <div class="case-head">
+      <div class="reveal" style="--d: .05s">
+        <div class="project-tag">Веб / Фронтенд</div>
+        <h1 class="case-title">Портфолио<br>Myf1.dev</h1>
+        <p class="case-lead">Сайт, на котором вы сейчас находитесь. Задача — показать работы так, чтобы было видно, что автор из Minecraft-мира, и при этом не скатиться в пёстрый «игровой» стиль.</p>
+      </div>
+      <dl class="case-meta reveal" style="--d: .15s">
+        <dt>Тип</dt><dd>Сайт-портфолио</dd>
+        <dt>Стек</dt><dd>HTML, CSS, JS</dd>
+        <dt>3D</dt><dd>skinview3d / three.js</dd>
+        <dt>Хостинг</dt><dd>GitHub Pages</dd>
+      </dl>
+    </div>
+
+    <!-- Сюда хорошо встанет скриншот или запись экрана главной страницы -->
+    <div class="project-media case-hero reveal" style="--d: .2s">
+      <span class="media-badge is-live">Вы здесь</span>
+      <span class="media-placeholder" aria-hidden="true">🌐</span>
+    </div>
+
+    <div class="case-body">
+      <div class="tile glow reveal">
+        <h2>Идея</h2>
+        <p>Тёмный фон, ядовито-зелёный акцент, тонкая сетка и шум — сдержанная эстетика, в которой игровые детали появляются точечно: 3D-скин и хотбар навыков с подсказками как в игре.</p>
+      </div>
+      <div class="tile glow reveal" style="--d: .1s">
+        <h2>Что сделано</h2>
+        <ul>
+          <li>3D-скин по нику: крутится мышкой, голова следит за курсором, умеет идти и махать</li>
+          <li>Bento-сетка плиток с подсветкой за курсором</li>
+          <li>Хотбар навыков: наведение или клавиши 1–9</li>
+          <li>Живой статус Discord через API Lanyard</li>
+          <li>Появление блоков при прокрутке и уважение к настройке «меньше движения»</li>
+          <li>Без фреймворков и сборки — открывается мгновенно</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-links reveal">
+      <a class="btn" href="https://github.com/xxxmyf1/portfolio" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
+      <a class="btn btn-ghost" href="../projects.html">Другие проекты</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 MYF1.DEV</span>
+    <span>ДИЗАЙН И КОД — XXXMYF1</span>
+  </footer>
+</div>
+
+</body>
+</html>

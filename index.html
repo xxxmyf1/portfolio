@@ -15,13 +15,16 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.1.0/bundles/skinview3d.bundle.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="skin3d.js" defer></script>
 </head>
 <body>
 
 <div class="page">
-  <header class="fade-up">
+  <header class="reveal">
     <div class="logo-area">
       <a class="logo" href="index.html">Myf1.dev</a>
       <div class="tag">Портфолио</div>
@@ -29,62 +32,128 @@
     <nav>
       <a href="index.html" class="active" aria-current="page">Главная</a>
       <a href="projects.html">Проекты</a>
+      <a href="#contacts">Контакты</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-content">
-        <h1 class="hero-name fade-up delay-1">
-          <span>Myf1</span><br>Муфи
-        </h1>
-        <p class="hero-sub fade-up delay-2">
-          Minecraft Content Creator &amp; Dev
-        </p>
+    <!-- ===== Плитки ===== -->
+    <section class="bento" aria-label="Обо мне">
+
+      <div class="tile tile-hero glow reveal" style="--d: .05s">
+        <div>
+          <h1 class="hero-name"><span>Myf1</span><br>Муфи</h1>
+          <p class="hero-sub">Контент для Minecraft · 3D · Веб</p>
+        </div>
+        <div class="chips">
+          <span class="chip">3D-модели</span>
+          <span class="chip">Ресурспаки</span>
+          <span class="chip">Discord-боты</span>
+          <span class="chip">Сайты</span>
+        </div>
       </div>
 
-      <div class="skin-wrapper fade-up delay-3">
-        <div class="skin-frame">
-          <img class="skin-img" src="https://minotar.net/armor/body/xxxmyf1/100.png" alt="Скин Minecraft игрока xxxmyf1" width="120" onerror="this.onerror=null;this.src='https://minotar.net/armor/body/Steve/100.png'">
+      <div class="tile tile-skin reveal" style="--d: .15s">
+        <div class="skin-stage">
+          <img class="skin-fallback" src="https://minotar.net/armor/body/xxxmyf1/120.png" alt="Скин Minecraft игрока xxxmyf1" width="120" onerror="this.onerror=null;this.src='https://minotar.net/armor/body/Steve/120.png'">
+          <div class="skin-hint">Крутите мышкой</div>
         </div>
-        <div class="skin-label-box">
-          <span class="skin-nick">xxxmyf1</span>
-          <span class="skin-type">Minecraft</span>
+        <div class="skin-bar">
+          <div>
+            <span class="skin-nick">xxxmyf1</span>
+            <span class="skin-type">Minecraft</span>
+          </div>
+          <div class="skin-controls" role="group" aria-label="Анимация скина">
+            <button type="button" data-anim="idle" title="Стоять" aria-label="Стоять">■</button>
+            <button type="button" data-anim="walk" title="Идти" aria-label="Идти">▶</button>
+            <button type="button" data-anim="wave" title="Помахать" aria-label="Помахать">👋</button>
+          </div>
         </div>
+      </div>
+
+      <div class="tile tile-about glow reveal" style="--d: .2s">
+        <div class="label label-accent">Обо мне</div>
+        <p style="margin-top: 16px">Привет, я Муфи — разработчик контента для Minecraft. Создаю 3D-модели и ресурспаки, пишу ботов и сайты. Мой фокус — качество и эстетика: и в моделях, и в коде.</p>
+      </div>
+
+      <div class="tile tile-dev glow reveal" style="--d: .1s">
+        <div class="label">01</div>
+        <h2 class="tile-title">Разработка</h2>
+        <p class="tile-text">Сайты, Discord-боты и технические решения для игровых серверов.</p>
+      </div>
+
+      <div class="tile tile-design glow reveal" style="--d: .18s">
+        <div class="label">02</div>
+        <h2 class="tile-title">Дизайн и 3D</h2>
+        <p class="tile-text">Интерфейсы и 3D-визуализация игровых ассетов в Blockbench.</p>
+      </div>
+
+      <div class="tile tile-now glow reveal" style="--d: .26s">
+        <div class="label"><span class="pulse" aria-hidden="true"></span>Сейчас в работе</div>
+        <h2 class="tile-title">Discord Multi Tool Bot</h2>
+        <p class="tile-text">Автомодерация, интеграция с игровыми серверами и свои команды.</p>
+        <a class="tile-link" href="projects/discord-bot.html">Подробнее →</a>
+      </div>
+
+      <div class="tile tile-discord glow reveal" style="--d: .34s">
+        <div class="label">Discord</div>
+        <div class="discord-status" data-status="none">
+          <div class="discord-avatar">
+            <img class="pixel" src="https://minotar.net/helm/xxxmyf1/80.png" alt="" width="40" height="40">
+            <span class="dot" aria-hidden="true"></span>
+          </div>
+          <div>
+            <div class="discord-name">xxxmyf1</div>
+            <div class="discord-state">Сервер сообщества</div>
+          </div>
+        </div>
+        <p class="tile-text">Новости проектов, превью моделей и общение.</p>
+        <a class="tile-link" href="https://discord.gg/krXFGMsk" target="_blank" rel="noopener noreferrer">Зайти на сервер ↗</a>
+      </div>
+
+    </section>
+
+    <!-- ===== Навыки ===== -->
+    <section class="section">
+      <h2 class="section-label reveal">Инструменты</h2>
+      <div class="hotbar-wrap reveal" style="--d: .1s">
+        <div class="hotbar" role="list" aria-label="Инструменты и технологии">
+          <button type="button" class="slot" role="listitem" style="--c:#62c4ff" data-title="Blockbench" data-desc="3D-модели предметов, брони и блоков">3D</button>
+          <button type="button" class="slot" role="listitem" style="--c:#c792ea" data-title="Ресурспаки" data-desc="Текстуры и модели, которые меняют облик игры">RP</button>
+          <button type="button" class="slot" role="listitem" style="--c:#ffb86c" data-title="JSON" data-desc="Модели, предикаты и настройки ресурспаков">{}</button>
+          <button type="button" class="slot" role="listitem" style="--c:#f7df1e" data-title="JavaScript" data-desc="Логика сайтов и ботов">JS</button>
+          <button type="button" class="slot" role="listitem" style="--c:#6cc24a" data-title="Node.js" data-desc="Discord-боты и серверные скрипты">N</button>
+          <button type="button" class="slot" role="listitem" style="--c:#8c9eff" data-title="Discord-боты" data-desc="Автомодерация, команды, связь с игровыми серверами">/</button>
+          <button type="button" class="slot" role="listitem" style="--c:#ff7a52" data-title="HTML" data-desc="Разметка сайтов — как этот">&lt;&gt;</button>
+          <button type="button" class="slot" role="listitem" style="--c:#6ea8ff" data-title="CSS" data-desc="Вёрстка, анимации и адаптив">#</button>
+          <span class="slot slot-empty" role="listitem" aria-label="Пустой слот"></span>
+        </div>
+        <p class="hotbar-hint">Наведите на слот или нажмите <kbd>1</kbd>–<kbd>9</kbd></p>
       </div>
     </section>
 
-    <section class="section fade-up delay-4">
-      <h2 class="section-label">Обо мне</h2>
-      <div class="desc-block">
-        <p>Привет, я Муфи — разработчик контента для Minecraft. Создаю уникальные 3D-модели, сборки и занимаюсь веб-разработкой. Мой фокус — качество и эстетика кода.</p>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-card">
-          <h3 class="card-title">Разработка</h3>
-          <p class="card-text">Создание сайтов, ботов и сложных технических решений для серверов.</p>
+    <!-- ===== Контакты ===== -->
+    <section class="section" id="contacts">
+      <h2 class="section-label reveal">Контакты</h2>
+      <div class="contact-grid">
+        <div class="tile tile-cta glow reveal" style="--d: .05s">
+          <div class="label label-accent">Есть идея или заказ?</div>
+          <p class="cta-title">Сделаем <span>модель</span>, ресурспак,<br>бота или сайт</p>
+          <p class="cta-text">Напишите в Telegram: расскажите, что нужно, — обсудим идею, сроки и детали.</p>
+          <a class="btn" href="https://t.me/xxxmyf1" target="_blank" rel="noopener noreferrer">Написать в Telegram ↗</a>
         </div>
-        <div class="about-card">
-          <h3 class="card-title">Дизайн</h3>
-          <p class="card-text">Проработка интерфейсов и 3D-визуализация игровых ассетов.</p>
+        <div class="socials reveal" style="--d: .15s">
+          <a href="https://t.me/xxxmyf1" target="_blank" rel="noopener noreferrer" class="social-link"><span>Telegram<small>@xxxmyf1</small></span> <span aria-hidden="true">↗</span></a>
+          <a href="https://discord.gg/krXFGMsk" target="_blank" rel="noopener noreferrer" class="social-link"><span>Discord<small>Сервер сообщества</small></span> <span aria-hidden="true">↗</span></a>
+          <a href="https://boosty.to/myfiandkondratiks/donate" target="_blank" rel="noopener noreferrer" class="social-link"><span>Boosty<small>Поддержать проекты</small></span> <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
-    </section>
-
-    <section class="section fade-up delay-5">
-      <h2 class="section-label">Контакты</h2>
-      <div class="socials-grid">
-        <a href="https://t.me/xxxmyf1" target="_blank" rel="noopener noreferrer" class="social-link"><span>Telegram</span> <span aria-hidden="true">↗</span></a>
-        <a href="https://discord.gg/krXFGMsk" target="_blank" rel="noopener noreferrer" class="social-link"><span>Discord</span> <span aria-hidden="true">↗</span></a>
-        <a href="https://boosty.to/myfiandkondratiks/donate" target="_blank" rel="noopener noreferrer" class="social-link"><span>Boosty</span> <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="fade-up delay-5">
+  <footer>
     <span>© 2026 MYF1.DEV</span>
-    <span>DESIGNED BY XXXMYF1</span>
+    <span>ДИЗАЙН И КОД — XXXMYF1</span>
   </footer>
 </div>
 
