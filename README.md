@@ -1,15 +1,19 @@
-# Portfolio Website
+# Myf1.dev — портфолио
 
-Welcome to my portfolio! This website showcases my projects, skills, and experience in the tech industry. 
+Личный сайт-портфолио Муфи (Myf1) — разработчика контента для Minecraft.
 
-## Features
-- **Project Showcases**: Browse through various projects I've worked on, complete with descriptions and links to live demos.
-- **Skills Overview**: A clear presentation of my technical skills and tools I am proficient in.
-- **Contact Information**: Find ways to reach out for collaborations or inquiries.
+**Сайт:** https://xxxmyf1.github.io/portfolio/
 
-## Technologies Used
-- HTML, CSS, JavaScript
-- Frameworks: React, Vue
-- Backend: Node.js, Express
+## Страницы
+- `index.html` — главная: о себе, скин, контакты (Telegram, Discord, Boosty)
+- `projects.html` — проекты: ресурспак, этот сайт, Discord-бот
 
-Thank you for visiting my portfolio! Feel free to explore and connect with me.
+## Устройство
+- Чистые HTML и CSS, без фреймворков и сборки
+- Общие стили для всех страниц — в `styles.css`
+- Шрифты: [Unbounded](https://fonts.google.com/specimen/Unbounded) (заголовки) и [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) (текст), подключаются из Google Fonts
+- Скин подгружается с [minotar.net](https://minotar.net) по нику
+- Хостинг — GitHub Pages из ветки по умолчанию
+
+## Как посмотреть локально
+Открыть `index.html` в браузере — больше ничего не нужно.

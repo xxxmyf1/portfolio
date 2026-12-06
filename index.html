@@ -3,250 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Myf1 — Portfolio</title>
+  <title>Myf1 — Портфолио</title>
+  <meta name="description" content="Муфи (Myf1) — разработчик контента для Minecraft: 3D-модели, ресурспаки, боты и сайты." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Myf1 — Портфолио" />
+  <meta property="og:description" content="Разработчик контента для Minecraft: 3D-модели, ресурспаки, боты и сайты." />
+  <meta property="og:url" content="https://xxxmyf1.github.io/portfolio/" />
+  <meta property="og:image" content="https://minotar.net/armor/body/xxxmyf1/300.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0a0a;
-      --surface: #161616;
-      --border: #222222;
-      --accent: #5aff8a;
-      --text: #e8e8e8;
-      --muted: #555555;
-      --font-head: 'Unbounded', sans-serif;
-      --font-mono: 'Space Mono', monospace;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-mono);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.035;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(90,255,138,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(90,255,138,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .page {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 32px;
-    }
-
-    
-    header {
-      padding: 48px 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-    }
-
-    .logo-area { display: flex; flex-direction: column; gap: 8px; }
-    
-    .logo {
-      font-family: var(--font-head);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .tag::before { content: ''; width: 20px; height: 1px; background: var(--muted); }
-
-    nav { display: flex; gap: 32px; }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      transition: color 0.3s;
-    }
-    nav a.active { color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
-    nav a:hover { color: var(--text); }
-
-    
-    .hero {
-      padding: 80px 0;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .hero-name {
-      font-family: var(--font-head);
-      font-size: clamp(40px, 8vw, 80px);
-      font-weight: 900;
-      line-height: 0.9;
-      color: var(--text);
-    }
-    .hero-name span { color: var(--accent); }
-
-    .hero-sub {
-      font-family: var(--font-head);
-      font-size: 14px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 20px;
-      letter-spacing: 0.1em;
-    }
-
-    
-    .skin-wrapper { display: flex; flex-direction: column; align-items: center; }
-    .skin-frame {
-      width: 160px;
-      height: 240px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,0.02);
-    }
-    .skin-img {
-      width: 120px;
-      image-rendering: pixelated;
-      filter: drop-shadow(0 0 20px rgba(90,255,138,0.2));
-      animation: float 4s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    .skin-label-box {
-      width: 160px;
-      padding: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: none;
-      text-align: center;
-    }
-    .skin-nick { font-size: 12px; display: block; }
-    .skin-type { font-size: 9px; color: var(--muted); text-transform: uppercase; }
-
-    
-    .section { padding: 80px 0; }
-    .section-label {
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 40px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-    .desc-block {
-      background: var(--surface);
-      padding: 40px;
-      border-left: 3px solid var(--accent);
-      font-size: 16px;
-      line-height: 1.8;
-      color: #bbb;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .about-card {
-      background: var(--surface);
-      padding: 40px;
-      border: 1px solid var(--border);
-      transition: 0.3s;
-    }
-    .about-card:hover { border-color: var(--accent); transform: translateY(-5px); }
-    .card-title { font-family: var(--font-head); font-size: 16px; margin-bottom: 12px; color: var(--text); }
-    .card-text { font-size: 13px; color: #888; line-height: 1.6; }
-
-    
-    .socials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-    .social-link {
-      display: flex;
-      justify-content: space-between;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text);
-      font-size: 13px;
-      transition: 0.3s;
-    }
-    .social-link:hover { border-color: var(--accent); color: var(--accent); background: #1a1a1a; }
-
-
-    .fade-up {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 0.6s forwards ease-out;
-    }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-    
-    @media (max-width: 800px) {
-      header { flex-direction: column; align-items: flex-start; gap: 30px; }
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .skin-wrapper { margin: 0 auto; }
-      .about-grid, .socials-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
 <div class="page">
   <header class="fade-up">
     <div class="logo-area">
-      <div class="logo">Myf1.dev</div>
+      <a class="logo" href="index.html">Myf1.dev</a>
       <div class="tag">Портфолио</div>
     </div>
     <nav>
-      <a href="index.html" class="active">Главная</a>
+      <a href="index.html" class="active" aria-current="page">Главная</a>
       <a href="projects.html">Проекты</a>
     </nav>
   </header>
@@ -254,17 +35,17 @@
   <main>
     <section class="hero">
       <div class="hero-content">
-        <h1 class="hero-name fade-up" style="animation-delay: 0.1s;">
+        <h1 class="hero-name fade-up delay-1">
           <span>Myf1</span><br>Муфи
         </h1>
-        <p class="hero-sub fade-up" style="animation-delay: 0.2s;">
-          Minecraft Content Creator & Dev
+        <p class="hero-sub fade-up delay-2">
+          Minecraft Content Creator &amp; Dev
         </p>
       </div>
 
-      <div class="skin-wrapper fade-up" style="animation-delay: 0.3s;">
+      <div class="skin-wrapper fade-up delay-3">
         <div class="skin-frame">
-          <img class="skin-img" src="https://minotar.net/armor/body/xxxmyf1/100.png" alt="Skin" onerror="this.src='https://minotar.net/armor/body/Steve/100.png'">
+          <img class="skin-img" src="https://minotar.net/armor/body/xxxmyf1/100.png" alt="Скин Minecraft игрока xxxmyf1" width="120" onerror="this.onerror=null;this.src='https://minotar.net/armor/body/Steve/100.png'">
         </div>
         <div class="skin-label-box">
           <span class="skin-nick">xxxmyf1</span>
@@ -273,12 +54,12 @@
       </div>
     </section>
 
-    <section class="section fade-up" style="animation-delay: 0.4s;">
-      <div class="section-label">Обо мне</div>
+    <section class="section fade-up delay-4">
+      <h2 class="section-label">Обо мне</h2>
       <div class="desc-block">
-        <p>Привет, я Муфи — разработчик контента для Minecraft. Создаю уникальные 3D модели, сборки и занимаюсь веб-разработкой. Мой фокус — качество и эстетика кода.</p>
+        <p>Привет, я Муфи — разработчик контента для Minecraft. Создаю уникальные 3D-модели, сборки и занимаюсь веб-разработкой. Мой фокус — качество и эстетика кода.</p>
       </div>
-      
+
       <div class="about-grid">
         <div class="about-card">
           <h3 class="card-title">Разработка</h3>
@@ -286,23 +67,23 @@
         </div>
         <div class="about-card">
           <h3 class="card-title">Дизайн</h3>
-          <p class="card-text">Проработка интерфейсов и 3D визуализация игровых ассетов.</p>
+          <p class="card-text">Проработка интерфейсов и 3D-визуализация игровых ассетов.</p>
         </div>
       </div>
     </section>
 
-    <section class="section fade-up" style="animation-delay: 0.5s;">
-      <div class="section-label">Контакты</div>
+    <section class="section fade-up delay-5">
+      <h2 class="section-label">Контакты</h2>
       <div class="socials-grid">
-        <a href="https://t.me/xxxmyf1" target="_blank" class="social-link"><span>Telegram</span> <span>↗</span></a>
-        <a href="https://discord.gg/krXFGMsk" target="_blank" class="social-link"><span>Discord</span> <span>↗</span></a>
-        <a href="https://boosty.to/myfiandkondratiks/donate" target="_blank" class="social-link"><span>Boosty</span> <span>↗</span></a>
+        <a href="https://t.me/xxxmyf1" target="_blank" rel="noopener noreferrer" class="social-link"><span>Telegram</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://discord.gg/krXFGMsk" target="_blank" rel="noopener noreferrer" class="social-link"><span>Discord</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://boosty.to/myfiandkondratiks/donate" target="_blank" rel="noopener noreferrer" class="social-link"><span>Boosty</span> <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="fade-up" style="padding: 40px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 10px; color: var(--muted);">
-    <span>© 2026 MYF1</span>
+  <footer class="fade-up delay-5">
+    <span>© 2026 MYF1.DEV</span>
     <span>DESIGNED BY XXXMYF1</span>
   </footer>
 </div>
