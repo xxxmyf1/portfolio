@@ -8,7 +8,7 @@ const CONFIG = {
      Чтобы статус показывался, зайдите на сервер https://discord.gg/lanyard —
      через него работает бесплатный API Lanyard.
      Пока поле пустое, плитка просто зовёт на ваш Discord-сервер. */
-  discordUserId: '',
+  discordUserId: '1253282387043946587',
 };
 
 document.documentElement.classList.add('js');
